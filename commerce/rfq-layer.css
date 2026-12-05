@@ -1,0 +1,117 @@
+/* =========================================================
+   JollyRx B2B layer for Zoho Commerce
+   Hides retail pricing and cart UI, and styles the RFQ popup.
+   ========================================================= */
+
+/* Anything the script tags as retail UI is removed from view. */
+.jrx-hidden { display: none !important; }
+
+/* Cart/price hooks. The live JollyRx theme uses data-zc-* attributes
+   (found with Inspect element); data-zs-* covers other Commerce themes. */
+body.jrx-b2b [data-zc-product-detail-counter],
+body.jrx-b2b quantity-counter,
+body.jrx-b2b [data-zc-add-to-cart],
+body.jrx-b2b [data-zc-buy-now],
+body.jrx-b2b [data-zc-cart-count],
+body.jrx-b2b [data-zs-add-to-cart],
+body.jrx-b2b [data-zs-buy-now],
+body.jrx-b2b [data-zs-selling-price],
+body.jrx-b2b [data-zs-label-price],
+body.jrx-b2b [data-zs-cart-count],
+body.jrx-b2b .theme-cart-icon-container,
+body.jrx-b2b .theme-product-price,
+body.jrx-b2b .theme-prod-price { display: none !important; }
+
+/* "Price on request" badge, shown where a price used to be */
+.jrx-por {
+  display: inline-block;
+  font: 600 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: .02em;
+  color: #0e7490;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin: 4px 0;
+}
+
+/* RFQ call-to-action button */
+.jrx-rfq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  font: 600 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background .15s ease, transform .05s ease;
+}
+.jrx-rfq-btn:hover { background: #1e40af; }
+.jrx-rfq-btn:active { transform: translateY(1px); }
+.jrx-rfq-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.jrx-rfq-btn--block { width: 100%; }
+
+/* Modal */
+.jrx-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: none; align-items: center; justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, .62);
+}
+.jrx-overlay.is-open { display: flex; }
+.jrx-modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.jrx-modal__head {
+  padding: 18px 56px 14px 22px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.jrx-modal__title { margin: 0; font-size: 18px; color: #0f172a; }
+.jrx-modal__sub { margin: 4px 0 0; font-size: 13px; color: #475569; }
+.jrx-node {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #be185d; font-weight: 700;
+}
+.jrx-modal__close {
+  position: absolute; top: 10px; right: 10px;
+  width: 40px; height: 40px;
+  border: 0; border-radius: 8px;
+  background: transparent; color: #334155;
+  font-size: 24px; line-height: 1; cursor: pointer;
+}
+.jrx-modal__close:hover { background: #f1f5f9; }
+.jrx-modal__body { flex: 1; min-height: 0; overflow: auto; }
+.jrx-modal__frame { display: block; width: 100%; height: 560px; border: 0; }
+.jrx-modal__note {
+  margin: 0; padding: 10px 22px 14px;
+  font-size: 12px; color: #64748b;
+  border-top: 1px solid #f1f5f9;
+}
+.jrx-config-warning {
+  margin: 22px; padding: 14px 16px;
+  border: 1px dashed #f59e0b; border-radius: 8px;
+  background: #fffbeb; color: #92400e; font-size: 14px;
+  overflow-wrap: anywhere;
+}
+body.jrx-modal-open { overflow: hidden; }
+
+/* Spec table synced from Creator (product_description) */
+.jrx-specs { border-collapse: collapse; margin: 8px 0 12px; }
+.jrx-specs th, .jrx-specs td {
+  text-align: left; padding: 6px 14px 6px 0;
+  border-bottom: 1px solid #e5e7eb; font-size: 14px;
+}
+.jrx-specs th { color: #64748b; font-weight: 500; }
