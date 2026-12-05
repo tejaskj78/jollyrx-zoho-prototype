@@ -1,0 +1,29 @@
+// ============================================================
+// Form:     RFQ_Inquiry
+// Workflow: Form Workflow -> "Created" -> On Validate
+// Purpose:  Route the public RFQ back to the private vault record.
+//           This runs on Zoho's server, so the browser never sees
+//           which real plant sits behind the Node ID.
+// ============================================================
+input.Node_ID = input.Node_ID.trim().toUpperCase();
+
+if(Plant_Vault[Masked_Node_ID == input.Node_ID].count(ID) == 0)
+{
+	alert "Unknown product reference. Please open the RFQ from a product page.";
+	cancel submit;
+}
+
+if(input.Target_Qty == null || input.Target_Qty <= 0)
+{
+	alert "Please enter a target quantity greater than zero.";
+	cancel submit;
+}
+
+plant = Plant_Vault[Masked_Node_ID == input.Node_ID];
+
+// Lookup to the vault. IMPORTANT: in the Plant lookup field's
+// properties, set "Display field" = Masked_Node_ID (NOT Real_Plant_Name),
+// so the real name can never show up on this public form.
+input.Plant = plant.ID;
+input.Status = "New";
+input.Below_MOQ = input.Target_Qty < plant.MOQ;

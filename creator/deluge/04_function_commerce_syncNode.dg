@@ -1,0 +1,120 @@
+// ============================================================
+// Function:  commerce.syncNode(int recId)        (returns void)
+// Where:     Creator -> Workflow -> Functions -> New Function
+//            Namespace: Default   Name: syncNode   Return type: void
+//            Argument:  recId (int)
+//
+// Purpose:   Creator (private vault)  ->  Commerce (public storefront)
+//            Creates the product the first time and updates it after
+//            that. Only WHITELISTED public fields are ever copied.
+//
+// Setup (once):
+//   1. Creator -> Microservices -> Connections -> Create Connection
+//        Service: "Zoho Commerce" if listed, otherwise "Zoho OAuth"
+//        Connection link name: zcommerce
+//        Scopes: ZohoCommerce.items.CREATE, ZohoCommerce.items.UPDATE,
+//                ZohoCommerce.items.READ
+//   2. Put your Commerce organization ID in STORE_ORG_ID below.
+//   3. Use the same data centre as your account in BASE_URL:
+//        India -> https://commerce.zoho.in    US -> https://commerce.zoho.com
+//        EU    -> https://commerce.zoho.eu
+// ============================================================
+void syncNode(int recId)
+{
+	STORE_ORG_ID = "60099250374";
+	BASE_URL = "https://commerce.zoho.in/store/api/v1";
+	// The brief says the storefront shows ONLY Node ID, Dosage Form,
+	// Certification and MOQ, so Molecule stays in the vault by default.
+	INCLUDE_MOLECULE = false;
+
+	rec = Plant_Vault[ID == recId];
+
+	// ---------- 1. WHITELIST: the only data that may leave the vault ----------
+	nodeId = rec.Masked_Node_ID;
+	dosage = rec.Dosage_Form;
+	certText = rec.Certification.toString(" / ");
+	moqText = rec.MOQ.toString() + " " + ifnull(rec.MOQ_Unit,"units");
+	// NEVER referenced here: Real_Plant_Name, Factory_Address,
+	//                        Drug_License_No, Site_Master_File
+
+	desc = "<table class='jrx-specs'>";
+	desc = desc + "<tr><th>Node ID</th><td>" + nodeId + "</td></tr>";
+	desc = desc + "<tr><th>Dosage Form</th><td>" + dosage + "</td></tr>";
+	desc = desc + "<tr><th>Certification</th><td>" + certText + "</td></tr>";
+	desc = desc + "<tr><th>MOQ</th><td>" + moqText + "</td></tr>";
+	if(INCLUDE_MOLECULE)
+	{
+		desc = desc + "<tr><th>Molecule</th><td>" + rec.Molecule + "</td></tr>";
+	}
+	desc = desc + "</table><p>Pricing on request. Use <b>Request Quote (RFQ)</b> to contact us.</p>";
+
+	shortDesc = dosage + " | " + certText + " | MOQ " + moqText;
+
+	variant = Map();
+	variant.put("rate","0");
+	// Price is never shown; the storefront code hides it.
+	variant.put("sku",nodeId);
+
+	product = Map();
+	product.put("name",nodeId + " · " + dosage);
+	product.put("url",nodeId.toLowerCase());
+	// The page URL becomes /products/node-bd-01, so the storefront code can read the Node ID from the URL too.
+	product.put("product_short_description",shortDesc);
+	product.put("product_description",desc);
+	product.put("show_in_storefront",true);
+
+	headers = Map();
+	headers.put("X-com-zoho-store-organizationid",STORE_ORG_ID);
+	headers.put("Content-Type","application/json");
+
+	// ---------- 2. CREATE or UPDATE ----------
+	if(rec.Commerce_Product_ID == null || rec.Commerce_Product_ID == "")
+	{
+		variants = List();
+		variants.add(variant);
+		product.put("variants",variants);
+		resp = invokeurl
+		[
+			url :BASE_URL + "/products"
+			type :POST
+			parameters:product.toString()
+			headers:headers
+			connection:"zcommerce"
+		];
+		info resp;
+		if(resp.get("code") == 0)
+		{
+			created = resp.get("product");
+			rec.Commerce_Product_ID = created.get("product_id");
+			rec.Commerce_Variant_ID = created.get("variants").get(0).get("variant_id");
+			rec.Sync_Status = "Synced";
+		}
+		else
+		{
+			rec.Sync_Status = "Error: " + resp.get("message");
+		}
+	}
+	else
+	{
+		variant.put("variant_id",rec.Commerce_Variant_ID);
+		variants = List();
+		variants.add(variant);
+		product.put("variants",variants);
+		resp = invokeurl
+		[
+			url :BASE_URL + "/products/" + rec.Commerce_Product_ID
+			type :PUT
+			parameters:product.toString()
+			headers:headers
+			connection:"zcommerce"
+		];
+		info resp;
+		// Only write back when the status actually changes, so this
+		// update can never re-trigger the edit workflow in a loop.
+		newStatus = if(resp.get("code") == 0,"Synced","Error: " + resp.get("message"));
+		if(rec.Sync_Status != newStatus)
+		{
+			rec.Sync_Status = newStatus;
+		}
+	}
+}

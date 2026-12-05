@@ -1,0 +1,19 @@
+// ============================================================
+// Report:   All_Plant_Vaults  ->  Report settings -> Actions
+//           -> Add custom action "Sync to Commerce" (per record)
+// Function: create a second function with an argument the action can
+//           pass the record's ID into, e.g.
+//
+//   void resyncButton(Plant_Vault rec)
+//   {
+//       thisapp.syncNode(rec.ID);
+//   }
+//
+// Why: if the first sync failed (wrong org ID, an expired connection)
+// you can retry from the report with one click instead of editing
+// the record. It also looks good in the demo video.
+// ============================================================
+void resyncButton(Plant_Vault rec)
+{
+	thisapp.syncNode(rec.ID);
+}

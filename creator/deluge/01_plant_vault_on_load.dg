@@ -1,0 +1,10 @@
+// ============================================================
+// Form:     Plant_Vault
+// Workflow: Form Workflow -> "Created or Edited" -> On Load
+// Purpose:  The Masked Node ID is system-generated, so the user
+//           can see it but never type it.
+// ============================================================
+disable Masked_Node_ID;
+disable Commerce_Product_ID;
+disable Commerce_Variant_ID;
+disable Sync_Status;

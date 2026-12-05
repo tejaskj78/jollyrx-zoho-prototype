@@ -1,0 +1,15 @@
+// ============================================================
+// Form:     RFQ_Inquiry   (this is the form you PUBLISH publicly)
+// Workflow: Form Workflow -> "Created" -> On Load
+// Purpose:  The storefront opens this form with ?Node_ID=NODE-BD-01
+//           in the URL. Lock that value so buyers can't change it,
+//           and hide the internal-only fields.
+// ============================================================
+hide Plant;
+hide Status;
+hide Below_MOQ;
+
+if(input.Node_ID != null && input.Node_ID != "")
+{
+	disable Node_ID;
+}

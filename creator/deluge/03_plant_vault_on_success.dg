@@ -1,0 +1,8 @@
+// ============================================================
+// Form:     Plant_Vault
+// Workflow: Form Workflow -> "Created or Edited" -> On Success
+// Purpose:  Push the MASKED version of this plant to Zoho Commerce.
+//           All the masking logic lives in the function, so the
+//           "Sync to Commerce" button reuses it too.
+// ============================================================
+thisapp.syncNode(input.ID);

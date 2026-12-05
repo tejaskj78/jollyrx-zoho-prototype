@@ -1,0 +1,38 @@
+// ============================================================
+// Form:     Plant_Vault
+// Workflow: Form Workflow -> "Created" -> On Validate
+// Purpose:  Turn the confidential plant into a public alias.
+//           Real_Plant_Name  ->  NODE-<REGION>-<NN>   e.g. NODE-BD-01
+//
+//           Region codes (dropdown Region_Code):
+//             BD = Baddi cluster, GJ = Gujarat cluster, SK = Sikkim cluster
+//           The alias carries the region only, never the plant name,
+//           licence number or address.
+// ============================================================
+
+if(input.Masked_Node_ID == null || input.Masked_Node_ID == "")
+{
+	// How many plants already exist in this region?
+	existing = Plant_Vault[Region_Code == input.Region_Code].count(ID);
+	seq = (existing + 1).toString();
+	if(seq.length() < 2)
+	{
+		seq = "0" + seq;
+	}
+	input.Masked_Node_ID = "NODE-" + input.Region_Code + "-" + seq;
+}
+
+// Safety net: a Node ID must be unique, because every RFQ is routed by it.
+if(Plant_Vault[Masked_Node_ID == input.Masked_Node_ID].count(ID) > 0)
+{
+	alert "Node ID " + input.Masked_Node_ID + " already exists. Please contact the admin.";
+	cancel submit;
+}
+
+if(input.MOQ == null || input.MOQ <= 0)
+{
+	alert "MOQ must be greater than zero.";
+	cancel submit;
+}
+
+input.Sync_Status = "Pending";

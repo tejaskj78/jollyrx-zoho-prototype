@@ -1,0 +1,31 @@
+// ============================================================
+// Form:     RFQ_Inquiry
+// Workflow: Form Workflow -> "Created" -> On Success
+// Purpose:  Notify the internal team (they CAN see the real plant)
+//           and send the buyer an acknowledgement (they CANNOT).
+// ============================================================
+plant = Plant_Vault[ID == input.Plant];
+
+moqNote = "";
+if(input.Below_MOQ)
+{
+	moqNote = "<p style='color:#b45309'><b>Note:</b> requested quantity is below MOQ (" + plant.MOQ + ").</p>";
+}
+
+// ---- Internal alert: includes the confidential mapping ----
+sendmail
+[
+	from :zoho.adminuserid
+	to :zoho.adminuserid
+	subject :"New RFQ · " + input.Node_ID + " · " + input.Target_Qty + " units"
+	message :"<h3>New RFQ received</h3>" + "<p><b>Node:</b> " + input.Node_ID + "<br><b>Routed to plant:</b> " + plant.Real_Plant_Name + "<br><b>Buyer:</b> " + input.Buyer_Name + " (" + input.Email + ")" + "<br><b>Target qty:</b> " + input.Target_Qty + "</p>" + moqNote
+]
+
+// ---- Buyer acknowledgement: masked data only ----
+sendmail
+[
+	from :zoho.adminuserid
+	to :input.Email
+	subject :"JollyRx · We received your RFQ for " + input.Node_ID
+	message :"<p>Hi " + input.Buyer_Name + ",</p><p>Thanks for your request for <b>" + input.Target_Qty + "</b> units against <b>" + input.Node_ID + "</b>. Our team will get back to you with a quote shortly.</p><p>Team JollyRx</p>"
+]
