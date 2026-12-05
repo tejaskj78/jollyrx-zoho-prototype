@@ -1,0 +1,4 @@
+Real_Plant_Name,Factory_Address,Drug_License_No,Region_Code,Molecule,Dosage_Form,Certification,MOQ,MOQ_Unit
+Himgiri Lifesciences Unit-II (FICTIONAL),"Plot 14, Phase 2, Industrial Area, Baddi, Himachal Pradesh 173205 (FICTIONAL)",DUMMY-HP-MB-0001,BD,Paracetamol 500 mg,Tablets,"WHO-GMP,Schedule M",100000,Tablets
+Sabarmati Sterile Pharma (FICTIONAL),"Survey No. 221, Changodar GIDC, Ahmedabad, Gujarat 382213 (FICTIONAL)",DUMMY-GJ-INJ-0002,GJ,Ceftriaxone 1 g,Injectables,WHO-GMP,25000,Vials
+Kanchen Formulations Pvt Ltd (FICTIONAL),"Block C, Rangpo Industrial Belt, East Sikkim 737132 (FICTIONAL)",DUMMY-SK-MB-0003,SK,Metformin 500 mg SR,Tablets,Schedule M,200000,Tablets
