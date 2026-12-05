@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JollyRx RFQ layer: local test page</title>
+<!--
+  A MOCK of a Zoho Commerce theme, used to test the RFQ layer locally
+  before pasting it into the real store. Open this file in a browser:
+  prices and Add to Cart should vanish and RFQ buttons should appear.
+-->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #0f172a; color: #fff; }
+  header a { color: #fff; text-decoration: none; }
+  .banner { padding: 10px 28px; background: #fef3c7; font-size: 13px; }
+  main { padding: 24px 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+  .thumb { height: 120px; border-radius: 8px; background: linear-gradient(135deg,#dbeafe,#fce7f3); margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .cta { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .detail { margin-top: 36px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
+  .theme-cart-button { padding: 10px 16px; border: 0; border-radius: 6px; background: #16a34a; color: #fff; cursor: pointer; }
+</style>
+<link rel="stylesheet" href="../commerce/rfq-layer.css">
+</head>
+<body>
+  <header>
+    <strong>JollyRx · Contract Manufacturing</strong>
+    <a href="/cart" class="theme-cart-icon-container">🛒 Cart (0)</a>
+  </header>
+  <div class="banner">Local mock of a Commerce storefront: not the live store.</div>
+
+  <main>
+    <h2>Formulation Nodes</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="thumb"></div>
+        <h3>NODE-BD-01 · Tablets</h3>
+        <p>Tablets | WHO-GMP / Schedule M | MOQ 100000 Tablets</p>
+        <div><span>₹</span><span>0.00</span></div>
+        <div class="cta"><input type="number" value="1" min="1" style="width:60px"><button class="theme-cart-button">Add to Cart</button></div>
+      </div>
+      <div class="card">
+        <div class="thumb"></div>
+        <h3>NODE-GJ-01 · Injectables</h3>
+        <p>Injectables | WHO-GMP | MOQ 25000 Vials</p>
+        <span class="theme-product-price">₹ 0.00</span>
+        <div class="cta"><button class="theme-cart-button" data-zc-add-to-cart>ADD TO CART <span style="display:none">Loading...</span></button></div>
+      </div>
+      <div class="card">
+        <div class="thumb"></div>
+        <h3>NODE-SK-01 · Tablets</h3>
+        <p>Tablets | Schedule M | MOQ 200000 Tablets</p>
+        <span>Rs. 0</span>
+        <div class="cta"><button class="theme-cart-button">Add to Cart</button><a href="/checkout">Buy Now</a></div>
+      </div>
+    </div>
+
+    <section class="detail">
+      <h1>NODE-BD-01 · Tablets</h1>
+      <p><del>₹120.00</del> <strong>₹0.00</strong></p>
+      <table class="jrx-specs">
+        <tr><th>Node ID</th><td>NODE-BD-01</td></tr>
+        <tr><th>Dosage Form</th><td>Tablets</td></tr>
+        <tr><th>Certification</th><td>WHO-GMP / Schedule M</td></tr>
+        <tr><th>MOQ</th><td>100000 Tablets</td></tr>
+      </table>
+      <div class="cta"><button class="theme-cart-button">Add to Cart</button><button class="theme-cart-button">Buy Now</button></div>
+    </section>
+  </main>
+
+  <script src="../commerce/rfq-layer.js"></script>
+</body>
+</html>
